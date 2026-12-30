@@ -1,27 +1,25 @@
 # Amazon Review Insight
 
-Sellers get too many reviews to read one by one. This app classifies Amazon product reviews as positive or negative, explains each prediction and flags uncertain ones for a person to check.
+Reading product reviews one by one takes too long. This app classifies them as positive or negative and flags uncertain ones for a person to check.
 
-**Live demo:** https://amazon-review-insight-ewgw6lrakrcq2d8qczdkuq.streamlit.app/
+**Live demo:** https://amazon-review-insight-ewgw6lrakrcq2d8qczdkuq.streamlit.app
+![Bulk CSV analysis](1.png)
+![Bulk CSV analysis](2.png)
 
 ## Features
 - Single review analysis with the words that influenced the result
-- "Needs review" label for uncertain predictions
-- Bulk analysis of a CSV file with a `review` column
+- "Needs review" label when the positive probability is between 35% and 65%
+- Bulk CSV analysis (needs a `review` column)
 - Downloadable results
 
 ## Tech stack
 Python, Pandas, NumPy, Scikit-learn, Matplotlib, Streamlit, pytest, GitHub Actions
 
 ## Dataset
-[Amazon Reviews for Sentiment Analysis](https://www.kaggle.com/datasets/bittlingmayer/amazonreviews) (first 100,000 training reviews, duplicates removed).
-1–2 stars are negative and 4–5 stars are positive.
+[Amazon Reviews for Sentiment Analysis](https://www.kaggle.com/datasets/bittlingmayer/amazonreviews): first 100,000 training reviews, duplicates removed. 1–2 stars are negative, 4–5 stars positive.
 
 ## Method
-1. Clean the text, keeping negations such as "not"
-2. Convert it to TF-IDF features
-3. Train Logistic Regression, tuned with 3-fold cross-validation
-4. Evaluate once on a 20% test set
+Text cleaning (negations kept) → TF-IDF → Logistic Regression, tuned with 3-fold cross-validation and evaluated on a 20% test set.
 
 ## Results
 
@@ -32,35 +30,20 @@ Python, Pandas, NumPy, Scikit-learn, Matplotlib, Streamlit, pytest, GitHub Actio
 
 ![Confusion matrix](reports/confusion_matrix.png)
 
-## Error analysis
-[Two or three patterns you found in `reports/errors.csv`]
+## Observed weaknesses
+From a small hand-written test set:
+- Neutral text is forced to a side: "I received it on Monday" was labelled Negative
+- "Not as good as I expected" leaned positive (61%) and was flagged for review
+- A clear positive, "My kids enjoy this toy every single day", was only 52% positive
 
 ## Run locally
 
 ```bash
-git clone https://github.com/[username]/amazon-review-insight.git
-cd amazon-review-insight
-python -m venv .venv
-.venv\Scripts\activate        # Mac/Linux: source .venv/bin/activate
-pip install -r requirements.txt pytest
-python -m pytest
-python train.py               # only needed to retrain
+pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Project structure
-
-```text
-src/preprocess.py   text cleaning
-train.py            training and evaluation
-app.py              Streamlit app
-tests/              unit tests
-models/             saved model
-reports/            metrics, confusion matrix, errors
-notebooks/          exploration
-```
+To retrain: `python train.py`
 
 ## Limitations
-- English reviews only
-- No neutral class
-- Can miss sarcasm and mixed opinions
+English only, no neutral class, and sarcasm or mixed opinions can be misread.

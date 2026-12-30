@@ -1,0 +1,15 @@
+{
+  "baseline_accuracy": 0.51265,
+  "accuracy": 0.91675,
+  "f1": 0.9190450722030437,
+  "confident_share": 0.91215,
+  "confident_accuracy": 0.9472674450474154,
+  "best_params": {
+    "clf__C": 4,
+    "tfidf__max_features": 60000,
+    "tfidf__ngram_range": [
+      1,
+      2
+    ]
+  }
+}

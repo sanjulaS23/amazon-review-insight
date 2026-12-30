@@ -2,7 +2,7 @@
 
 Sellers get too many reviews to read one by one. This app classifies Amazon product reviews as positive or negative, explains each prediction and flags uncertain ones for a person to check.
 
-**Live demo:** [your Streamlit link]
+**Live demo:** https://amazon-review-insight-ewgw6lrakrcq2d8qczdkuq.streamlit.app/
 
 ## Features
 - Single review analysis with the words that influenced the result
